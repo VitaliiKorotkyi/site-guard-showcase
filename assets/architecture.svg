@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="380" viewBox="0 0 1080 380" role="img" aria-labelledby="title desc">
+  <title id="title">Архитектура Site Guard</title>
+  <desc id="desc">Путь от браузера через API и очередь PostgreSQL к исполнителю и учебному стенду. Оператор получает только зашифрованный полный отчёт.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#007b78"/></marker></defs>
+  <g fill="none" stroke="#007b78" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M190 92H264"/><path d="M458 92H532"/><path d="M726 92H800"/>
+    <path d="M898 140V218H726"/><path d="M1035 140V298H363V276"/>
+  </g>
+  <g fill="#f5f6ef" stroke="#cbd9d8">
+    <rect x="12" y="42" width="178" height="98" rx="8"/>
+    <rect x="268" y="42" width="190" height="98" rx="8"/>
+    <rect x="536" y="42" width="190" height="98" rx="8"/>
+    <rect x="804" y="42" width="250" height="98" rx="8"/>
+    <rect x="536" y="178" width="190" height="98" rx="8"/>
+    <rect x="268" y="178" width="190" height="98" rx="8"/>
+  </g>
+  <g fill="#152e3b" font-family="system-ui,Segoe UI,sans-serif" text-anchor="middle">
+    <g font-size="20" font-weight="650">
+      <text x="101" y="83">Браузер</text><text x="363" y="83">FastAPI</text><text x="631" y="83">PostgreSQL</text><text x="929" y="83">Исполнитель</text><text x="631" y="219">Учебный стенд</text><text x="363" y="219">Оператор</text>
+    </g>
+    <g font-size="14" fill="#486073">
+      <text x="101" y="110">Вход и согласие</text><text x="363" y="110">Доступ и границы</text><text x="631" y="110">Очередь и шифротекст</text><text x="929" y="110">Проверки в scope</text><text x="631" y="246">Только lab-цели</text><text x="363" y="246">Ключ только локально</text>
+    </g>
+    <text x="810" y="290" font-size="13" fill="#486073">Шифротекст → почта оператора</text>
+    <text x="533" y="330" font-size="15" fill="#007b78">Открытые находки не передаются в браузер.</text>
+    <text x="533" y="350" font-size="13" fill="#486073">Схема упрощена: исполнитель сохраняет результат и отправляет оператору шифротекст.</text>
+  </g>
+</svg>

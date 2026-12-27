@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Site Guard: портфолио сервиса проверки безопасности сайтов с подтверждением владения и закрытыми находками.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Site Guard — безопасность с понятными границами</title>
+  <link rel="stylesheet" href="assets/showcase.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="top">
+    <div class="container top-inner">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">S/G</span> Site Guard</a>
+      <nav aria-label="Разделы витрины"><a href="#path">Как работает</a><a href="#architecture">Архитектура</a><a href="#boundaries">Границы</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Портфолио · Python / FastAPI / PostgreSQL</p>
+        <h1 id="hero-title">Безопасность сайта.<br><span>Понятные границы.</span></h1>
+        <p class="intro">От первой сводки до зашифрованного отчёта. С подтверждением владения, явным согласием и находками, доступными только оператору.</p>
+        <a class="button" href="#path">Посмотреть путь проверки <span aria-hidden="true">↓</span></a>
+        <p class="caption">Это статическая витрина. Проверки здесь не запускаются.</p>
+      </div>
+      <aside class="boundary-card" aria-label="Принцип обращения с находками">
+        <p class="eyebrow">Доступ по назначению</p>
+        <ol class="access-list">
+          <li><span class="number">01</span><div><h2>Пользователю — сводка</h2><p>Оценка, категории и количество проблем. Без доказательств и названий уязвимостей.</p></div></li>
+          <li><span class="number">02</span><div><h2>Оператору — шифротекст</h2><p>Полный отчёт шифруется до записи в базу и отправки по почте.</p></div></li>
+          <li><span class="number">03</span><div><h2>Ключ — отдельно</h2><p>Расшифровка выполняется локально. Закрытого ключа нет в веб-сервисе.</p></div></li>
+        </ol>
+      </aside>
+    </section>
+    <section id="path" class="section" aria-labelledby="path-title">
+      <div class="container">
+        <p class="eyebrow">Путь в рабочем сервисе</p>
+        <h2 id="path-title">Каждый следующий шаг требует основания.</h2>
+        <div class="steps">
+          <article><span class="step">1 / Вход</span><h3>Ссылка из письма</h3><p>Одноразовое подтверждение входа и сессия. В локальной версии письма принимает почтовая ловушка.</p></article>
+          <article><span class="step">2 / Владение</span><h3>Точный хост</h3><p>Файл на сайте или DNS TXT подтверждает управление доменом. На учебном стенде используется файл.</p></article>
+          <article><span class="step">3 / Согласие</span><h3>Без скрытого расширения</h3><p>Пользователь видит разрешённые хосты, версии правил и каталога. Согласие изначально выключено.</p></article>
+          <article><span class="step">4 / Результат</span><h3>Закрытая сводка</h3><p>Глубокая проверка и её статус доступны заказчику с действующим подтверждением. Находки остаются зашифрованными.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="architecture" class="container section" aria-labelledby="architecture-title">
+      <p class="eyebrow">Разделение ответственности</p>
+      <h2 id="architecture-title">Небольшой стек. Явные границы.</h2>
+      <p class="section-intro">FastAPI проверяет вход и доступ. PostgreSQL хранит очередь. Исполнитель проверяет учебную цель, а полный отчёт читает отдельная программа оператора.</p>
+      <figure class="architecture">
+        <img src="assets/architecture.svg" width="1080" height="380" alt="Браузер обращается к API, API создаёт задачу в PostgreSQL, исполнитель проверяет учебный стенд и сохраняет зашифрованный отчёт. Оператор получает шифротекст и расшифровывает его локально.">
+        <figcaption>Схема устройства проекта. Реальные домены, идентификаторы задач, ключи и результаты не показаны.</figcaption>
+      </figure>
+    </section>
+    <section id="boundaries" class="section dark" aria-labelledby="boundaries-title">
+      <div class="container boundaries">
+        <div><p class="eyebrow">Авторизованное тестирование</p><h2 id="boundaries-title">Показать проблему.<br>Не навредить цели.</h2><p>В версии для портфолио активные проверки выполняются только на учебных целях проекта. Внешние активные проверки выключены.</p></div>
+        <ul>
+          <li>Запросы только в подтверждённых границах.</li>
+          <li>Без изменения данных, подбора паролей и нагрузки.</li>
+          <li>Противодействие SSRF, квоты и проверка доступа.</li>
+          <li>Код движка и расшифровщика не входит в публичную витрину.</li>
+          <li>Подтверждение домена не заменяет разрешение владельца на тестирование.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="container closing" aria-labelledby="closing-title">
+      <p class="eyebrow">Что доказывает проект</p>
+      <h2 id="closing-title">Не только сканер, но и продукт вокруг него.</h2>
+      <p>Вход, владение доменом, согласие, очередь, изоляция результатов, шифрование, локальный запуск и воспроизводимые проверки. Рабочий сервис демонстрируется владельцем отдельно.</p>
+      <p class="caption">Ни один сканер не гарантирует обнаружение всех проблем. Для реального применения нужны разрешение на тестирование и профессиональный аудит.</p>
+    </section>
+  </main>
+  <footer class="container footer"><strong>Site Guard</strong><span>Публичная витрина · без движка, ключей и реальных отчётов</span></footer>
+</body>
+</html>
