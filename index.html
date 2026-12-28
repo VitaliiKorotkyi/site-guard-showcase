@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Site Guard: портфолио сервиса проверки безопасности сайтов с подтверждением владения и закрытыми находками.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Site Guard — безопасность с понятными границами</title>
   <link rel="stylesheet" href="assets/showcase.css">
 </head>
@@ -13,7 +13,7 @@
   <header class="top">
     <div class="container top-inner">
       <a class="brand" href="#main"><span class="mark" aria-hidden="true">S/G</span> Site Guard</a>
-      <nav aria-label="Разделы витрины"><a href="#path">Как работает</a><a href="#architecture">Архитектура</a><a href="#boundaries">Границы</a></nav>
+      <nav aria-label="Разделы витрины"><a href="#demo">Демонстрация</a><a href="#path">Как работает</a><a href="#architecture">Архитектура</a><a href="#boundaries">Границы</a></nav>
     </div>
   </header>
   <main id="main">
@@ -22,7 +22,7 @@
         <p class="eyebrow">Портфолио · Python / FastAPI / PostgreSQL</p>
         <h1 id="hero-title">Безопасность сайта.<br><span>Понятные границы.</span></h1>
         <p class="intro">От первой сводки до зашифрованного отчёта. С подтверждением владения, явным согласием и находками, доступными только оператору.</p>
-        <a class="button" href="#path">Посмотреть путь проверки <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#demo">Смотреть демонстрацию <span aria-hidden="true">↓</span></a>
         <p class="caption">Это статическая витрина. Проверки здесь не запускаются.</p>
       </div>
       <aside class="boundary-card" aria-label="Принцип обращения с находками">
@@ -33,6 +33,22 @@
           <li><span class="number">03</span><div><h2>Ключ — отдельно</h2><p>Расшифровка выполняется локально. Закрытого ключа нет в веб-сервисе.</p></div></li>
         </ol>
       </aside>
+    </section>
+    <section id="demo" class="container section" aria-labelledby="demo-title">
+      <p class="eyebrow">Настоящие экраны сервиса</p>
+      <h2 id="demo-title">Посмотрите, как устроен интерфейс.</h2>
+      <p class="section-intro">Короткий немой обзор: главная, форма входа и запрос входа при открытии «Моих доменов». Это гостевые экраны локального сервиса; вход и сканирование в записи не выполнялись.</p>
+      <figure class="demo-player">
+        <video controls playsinline preload="metadata" poster="assets/media/service-home.png" aria-label="Немой обзор трёх гостевых экранов Site Guard" aria-describedby="demo-caption">
+          <source src="assets/media/guest-tour.webm" type="video/webm">
+          <p>Ваш браузер не воспроизводит видео. <a href="assets/media/guest-tour.webm">Откройте обзор отдельно</a> или посмотрите снимки ниже.</p>
+        </video>
+        <figcaption id="demo-caption">Около 6 секунд, без звука. <a href="assets/media/guest-tour.webm">Открыть видео отдельно</a>. Ниже — два экрана для просмотра без видео.</figcaption>
+      </figure>
+      <div class="demo-screens">
+        <figure><a href="assets/media/service-home.png"><img src="assets/media/service-home.png" width="1440" height="900" loading="lazy" alt="Главная локального Site Guard: поле домена и форма пассивной проверки."></a><figcaption>Главная рабочего сервиса. Нажмите на снимок, чтобы увеличить.</figcaption></figure>
+        <figure><a href="assets/media/ownership-guest.png"><img src="assets/media/ownership-guest.png" width="1440" height="900" loading="lazy" alt="Гостевой экран «Мои домены»: для подтверждения владения требуется вход."></a><figcaption>«Мои домены» без сессии. Закрытые результаты не отображаются.</figcaption></figure>
+      </div>
     </section>
     <section id="path" class="section" aria-labelledby="path-title">
       <div class="container">
@@ -71,6 +87,7 @@
       <p class="eyebrow">Что доказывает проект</p>
       <h2 id="closing-title">Не только сканер, но и продукт вокруг него.</h2>
       <p>Вход, владение доменом, согласие, очередь, изоляция результатов, шифрование, локальный запуск и воспроизводимые проверки. Рабочий сервис демонстрируется владельцем отдельно.</p>
+      <a class="button" href="https://github.com/VitaliiKorotkyi/site-guard-showcase">Проект на GitHub <span aria-hidden="true">↗</span></a>
       <p class="caption">Ни один сканер не гарантирует обнаружение всех проблем. Для реального применения нужны разрешение на тестирование и профессиональный аудит.</p>
     </section>
   </main>
